@@ -1,0 +1,26 @@
+{
+  "name": "lexicraft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lexicraft: rule-based grammar checker and English dictionary that runs entirely in the browser (Harper WebAssembly + WordNet). No AI, no network calls.",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/build-dictionary.js",
+    "build:dict": "node scripts/build-dictionary.js --force",
+    "predev": "node scripts/build-dictionary.js",
+    "dev": "vite",
+    "prebuild": "node scripts/build-dictionary.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cf:dev": "npm run build && wrangler dev --ip 127.0.0.1 --port 8787",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "harper.js": "3.2.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.4",
+    "wordnet-db": "3.1.14",
+    "wrangler": "4.176.0"
+  }
+}

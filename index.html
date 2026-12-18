@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Block every request that is not to this local server (defence in depth). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws://127.0.0.1:5173; img-src 'self' data:; font-src 'self'"
+    />
+    <title>Lexicraft · Grammar &amp; Dictionary</title>
+    <meta name="description" content="Lexicraft: a private, rule-based grammar checker and English dictionary that runs entirely in your browser." />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Lexicraft <span class="tagline">grammar &amp; dictionary</span></h1>
+        <p class="sub">Rule-based (Harper + WordNet) · runs in your browser · nothing you type is sent anywhere</p>
+      </div>
+      <div class="top-actions">
+        <span id="status" class="status">Loading checker…</span>
+        <button id="dict-open" class="btn ghost" type="button" aria-controls="dict">Dictionary</button>
+        <button id="clear" class="btn ghost" type="button">Clear</button>
+      </div>
+    </header>
+
+    <aside id="dict" class="dict" hidden aria-label="Dictionary">
+      <div class="dict-head">
+        <h2>Dictionary</h2>
+        <button id="dict-close" class="btn small ghost" type="button" aria-label="Close dictionary">✕</button>
+      </div>
+      <form id="dict-form" class="dict-form">
+        <label for="dict-input" class="visually-hidden">Word to look up</label>
+        <input id="dict-input" type="search" placeholder="Look up a word…" autocomplete="off" spellcheck="false" />
+        <button class="btn small primary" type="submit">Look up</button>
+      </form>
+      <div id="dict-result" class="dict-result"></div>
+      <p class="dict-src">Offline: WordNet 3.1 © Princeton University (<a href="./dict/WORDNET-LICENSE.txt" target="_blank" rel="noopener">license</a>) + built-in grammar-word glossary. Tip: click any word in the chat.</p>
+    </aside>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <p id="empty" class="empty">Type or paste text below, then press <kbd>Check</kbd> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.<br />Click any word to see its meaning.</p>
+    </main>
+
+    <form id="composer" class="composer">
+      <label for="input" class="visually-hidden">Text to check</label>
+      <textarea id="input" rows="3" placeholder="e.g. She dont like apples." spellcheck="false"></textarea>
+      <button id="check" class="btn primary" type="submit" disabled>Check</button>
+    </form>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

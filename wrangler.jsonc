@@ -1,0 +1,12 @@
+// Cloudflare Workers config: serves the static build in ./dist (no Worker script needed).
+// Grammar checking and dictionary lookups still run entirely in the visitor's browser;
+// the text people type is never sent to Cloudflare or anywhere else.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lexicraft",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
